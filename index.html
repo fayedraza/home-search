@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearth: Find a place that feels like home</title>
+  <meta name="description" content="Search homes for sale by location, price and bedrooms, and browse featured homes near you.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="./">
+        <svg class="logo-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+          <path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>
+        </svg>
+        <span>Hearth</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Main">
+        <ul class="nav-list" role="list">
+          <li><a href="#">Buy</a></li>
+          <li><a href="#">Rent</a></li>
+          <li><a href="#">Sell</a></li>
+          <li><a href="#">About</a></li>
+        </ul>
+        <a class="btn btn-ghost" href="#">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="chip">Over 2,000 homes near you</p>
+          <h1 id="hero-heading">Find a place that feels like home</h1>
+          <p class="hero-sub">Browse homes in friendly neighbourhoods and filter by what matters to you.</p>
+        </div>
+        <div class="hero-media">
+          <img src="assets/images/hero.jpg"
+               alt="Bright living room with a sofa, plants and large windows"
+               width="720" height="560" loading="eager" data-fallback>
+        </div>
+      </div>
+    </section>
+
+    <div class="container search-wrap">
+      <form class="search" id="search-form" role="search" aria-label="Search homes" novalidate>
+        <div class="search-field search-field--location">
+          <label for="location">Location</label>
+          <input id="location" name="location" type="text" maxlength="100"
+                 placeholder="City, neighbourhood or ZIP" autocomplete="off">
+        </div>
+        <div class="search-field">
+          <label for="min-price">Min price</label>
+          <select id="min-price" name="minPrice">
+            <option value="">Any</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="max-price">Max price</label>
+          <select id="max-price" name="maxPrice" aria-describedby="search-error">
+            <option value="">Any</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label for="beds">Bedrooms</label>
+          <select id="beds" name="beds">
+            <option value="">Any</option>
+          </select>
+        </div>
+        <button class="btn btn-primary search-submit" type="submit">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/>
+            <path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Search</span>
+        </button>
+      </form>
+      <p id="search-error" class="search-error" role="alert" hidden></p>
+    </div>
+
+    <section class="section featured" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="featured-heading">Featured homes</h2>
+          <a class="link-arrow" href="#">View all <span aria-hidden="true">→</span></a>
+        </div>
+
+        <p id="results-count" class="results-count" aria-live="polite"></p>
+
+        <div id="listings-grid" class="listings-grid"></div>
+
+        <div id="listings-empty" class="empty-state" hidden>
+          <p>No homes match those filters, so try widening your price range.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters">Reset filters</button>
+        </div>
+
+        <p id="listings-error" class="listings-error" role="alert" hidden></p>
+
+        <script>
+          // Classic script: it still runs over file://, where module scripts and fetch are blocked.
+          // js/main.js hides or replaces this message if it manages to run.
+          if (window.location.protocol === 'file:') {
+            var fileError = document.getElementById('listings-error');
+            fileError.textContent = "Featured homes can't load when this page is opened as a file. Serve the folder with a local web server (see README).";
+            fileError.hidden = false;
+          }
+        </script>
+
+        <noscript>
+          <p class="listings-error">Turn on JavaScript to see featured homes and use the search.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section section--alt how" aria-labelledby="how-heading">
+      <div class="container">
+        <h2 id="how-heading" class="how-title">How it works</h2>
+        <ol class="steps" role="list">
+          <li class="step">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Search</h3>
+            <p>Tell us where you'd like to live and what you can spend.</p>
+          </li>
+          <li class="step">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
+                <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Visit</h3>
+            <p>Book a viewing at a time that suits you and meet the neighbourhood.</p>
+          </li>
+          <li class="step">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
+                <path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </span>
+            <h3>Move in</h3>
+            <p>Pick up the keys and start making it yours.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="logo logo--light" href="./">
+          <svg class="logo-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+            <path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>
+          </svg>
+          <span>Hearth</span>
+        </a>
+        <p>Helping you find a place that feels like home.</p>
+      </div>
+
+      <nav aria-label="Footer">
+        <ul class="footer-links" role="list">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </nav>
+
+      <form class="newsletter" id="newsletter-form" aria-labelledby="newsletter-heading">
+        <h2 id="newsletter-heading" class="newsletter-title">New homes in your inbox</h2>
+        <div class="newsletter-row">
+          <label for="newsletter-email" class="visually-hidden">Email address</label>
+          <input id="newsletter-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </div>
+        <p id="newsletter-note" class="newsletter-note" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2025</span> Hearth. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

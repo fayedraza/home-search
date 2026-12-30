@@ -1,0 +1,36 @@
+/* Design tokens: "Clean & Warm" (A + D blend). Custom properties only. */
+:root {
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #FAF7F2;          /* cream */
+  --color-text: #2B2A28;
+  --color-text-muted: #6B665E;
+  --color-primary: #C8643B;         /* terracotta: accents, focus rings */
+  --color-primary-dk: #A84F2C;      /* button backgrounds, links (white text ≈ 5.5:1) */
+  --color-primary-hover: #8C4124;   /* button hover */
+  --color-secondary: #7D9B76;       /* sage */
+  --color-secondary-lt: #E6EEE3;    /* chip / icon backgrounds */
+  --color-secondary-dk: #4F6B49;    /* icon strokes, tag text */
+  --color-border: #E8E2D9;
+  --color-danger: #A3261A;
+
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 4px 16px rgba(43, 42, 40, .08);
+  --shadow-search: 0 8px 28px rgba(43, 42, 40, .12);
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --container: 1200px;
+  /* Breakpoints (used literally in media queries): 640px sm, 900px md, 1200px lg */
+}
