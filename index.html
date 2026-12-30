@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hearth: Find a place that feels like home</title>
-  <meta name="description" content="Search homes for sale by location, price and bedrooms, and browse featured homes near you.">
+  <meta name="description" content="Search homes to buy or rent by location, price and bedrooms, and browse featured homes near you.">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,8 +39,8 @@
 
       <nav id="primary-nav" class="primary-nav" aria-label="Main">
         <ul class="nav-list" role="list">
-          <li><a href="#">Buy</a></li>
-          <li><a href="#">Rent</a></li>
+          <li><a href="./" data-mode-link="buy">Buy</a></li>
+          <li><a href="?mode=rent" data-mode-link="rent">Rent</a></li>
           <li><a href="#">Sell</a></li>
           <li><a href="#">About</a></li>
         </ul>
@@ -67,19 +67,32 @@
 
     <div class="container search-wrap">
       <form class="search" id="search-form" role="search" aria-label="Search homes" novalidate>
+        <fieldset class="search-mode">
+          <legend class="visually-hidden">Looking to</legend>
+          <div class="search-mode-options">
+            <label class="search-mode-option">
+              <input type="radio" name="mode" value="buy" checked>
+              <span>Buy</span>
+            </label>
+            <label class="search-mode-option">
+              <input type="radio" name="mode" value="rent">
+              <span>Rent</span>
+            </label>
+          </div>
+        </fieldset>
         <div class="search-field search-field--location">
           <label for="location">Location</label>
           <input id="location" name="location" type="text" maxlength="100"
                  placeholder="City, neighbourhood or ZIP" autocomplete="off">
         </div>
         <div class="search-field">
-          <label for="min-price">Min price</label>
+          <label for="min-price" id="min-price-label">Min price</label>
           <select id="min-price" name="minPrice">
             <option value="">Any</option>
           </select>
         </div>
         <div class="search-field">
-          <label for="max-price">Max price</label>
+          <label for="max-price" id="max-price-label">Max price</label>
           <select id="max-price" name="maxPrice" aria-describedby="search-error">
             <option value="">Any</option>
           </select>
@@ -113,7 +126,7 @@
         <div id="listings-grid" class="listings-grid"></div>
 
         <div id="listings-empty" class="empty-state" hidden>
-          <p>No homes match those filters, so try widening your price range.</p>
+          <p id="listings-empty-text">No homes match those filters, so try widening your price range.</p>
           <button type="button" class="btn btn-secondary" id="reset-filters">Reset filters</button>
         </div>
 

@@ -3,8 +3,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { PRICE_STEPS } from "../js/config.js";
 
 const dataUrl = new URL("../data/listings.json", import.meta.url);
+const LISTING_TYPES = ["sale", "rent"];
 
 async function loadListings() {
   const raw = await readFile(dataUrl, "utf8");
@@ -35,6 +37,39 @@ test("every listing has the expected fields and types", async () => {
       );
     }
     assert.equal(typeof item.featured, "boolean", `${label}: "featured" should be a boolean`);
+  }
+});
+
+test("every listing says whether it is for sale or for rent", async () => {
+  // The page treats a missing or misspelled listingType as "sale", so catch it here instead.
+  const listings = await loadListings();
+  for (const item of listings) {
+    assert.ok(
+      LISTING_TYPES.includes(item.listingType),
+      `${item.id}: "listingType" should be one of ${LISTING_TYPES.join(", ")}, got ${JSON.stringify(item.listingType)}`
+    );
+  }
+});
+
+test("both buy and rent mode have featured listings to show", async () => {
+  const listings = await loadListings();
+  for (const type of LISTING_TYPES) {
+    assert.ok(
+      listings.some((item) => item.featured && item.listingType === type),
+      `expected at least one featured "${type}" listing`
+    );
+  }
+});
+
+test("rental prices are monthly rents, not sale prices", async () => {
+  // Rentals store the monthly rent in "price"; anything at or above the cheapest buy step
+  // is almost certainly a sale price entered on a rental by mistake.
+  const listings = await loadListings();
+  for (const item of listings.filter((listing) => listing.listingType === "rent")) {
+    assert.ok(
+      item.price > 0 && item.price < PRICE_STEPS[0],
+      `${item.id}: rent ${item.price} looks like a sale price`
+    );
   }
 });
 

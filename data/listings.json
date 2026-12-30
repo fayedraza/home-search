@@ -1,6 +1,7 @@
 [
   {
     "id": "l-001",
+    "listingType": "sale",
     "title": "Sunny 3-bed with garden",
     "address": "14 Elm Row, Riverside",
     "neighbourhood": "Riverside",
@@ -16,6 +17,7 @@
   },
   {
     "id": "l-002",
+    "listingType": "sale",
     "title": "Compact 1-bed apartment near the station",
     "address": "7 Mill Lane, Apt 3B, Old Town",
     "neighbourhood": "Old Town",
@@ -31,6 +33,7 @@
   },
   {
     "id": "l-003",
+    "listingType": "sale",
     "title": "Cosy 2-bed cottage",
     "address": "22 Willow Close, Maple Heights",
     "neighbourhood": "Maple Heights",
@@ -46,6 +49,7 @@
   },
   {
     "id": "l-004",
+    "listingType": "sale",
     "title": "Family home near the park",
     "address": "88 Oak Avenue, Westfield",
     "neighbourhood": "Westfield",
@@ -61,6 +65,7 @@
   },
   {
     "id": "l-005",
+    "listingType": "sale",
     "title": "Modern townhouse with roof terrace",
     "address": "3 Quay Street, Harbourside",
     "neighbourhood": "Harbourside",
@@ -76,6 +81,7 @@
   },
   {
     "id": "l-006",
+    "listingType": "sale",
     "title": "Bright 2-bed flat with balcony",
     "address": "41 Market Square, Apt 12, Old Town",
     "neighbourhood": "Old Town",
@@ -91,6 +97,7 @@
   },
   {
     "id": "l-007",
+    "listingType": "sale",
     "title": "Spacious 5-bed with workshop",
     "address": "120 Birch Road, Maple Heights",
     "neighbourhood": "Maple Heights",
@@ -106,6 +113,7 @@
   },
   {
     "id": "l-008",
+    "listingType": "sale",
     "title": "Waterfront 4-bed with private jetty",
     "address": "9 Harbour View, Harbourside",
     "neighbourhood": "Harbourside",
@@ -121,6 +129,7 @@
   },
   {
     "id": "l-009",
+    "listingType": "sale",
     "title": "Renovated 3-bed bungalow",
     "address": "56 Ash Grove, Riverside",
     "neighbourhood": "Riverside",
@@ -132,6 +141,86 @@
     "sqft": 1320,
     "image": "assets/images/listings/l-009.jpg",
     "imageAlt": "Single-storey bungalow with a porch and new windows",
+    "featured": true
+  },
+  {
+    "id": "r-001",
+    "listingType": "rent",
+    "title": "Light-filled 1-bed near the station",
+    "address": "12 Mill Lane, Apt 5A, Old Town",
+    "neighbourhood": "Old Town",
+    "city": "Springfield",
+    "zip": "62702",
+    "price": 1250,
+    "beds": 1,
+    "baths": 1,
+    "sqft": 600,
+    "image": "assets/images/listings/r-001.jpg",
+    "imageAlt": "Apartment living room with a large window and wooden floor",
+    "featured": true
+  },
+  {
+    "id": "r-002",
+    "listingType": "rent",
+    "title": "2-bed riverside flat with parking",
+    "address": "30 Elm Row, Flat 4, Riverside",
+    "neighbourhood": "Riverside",
+    "city": "Springfield",
+    "zip": "62701",
+    "price": 1800,
+    "beds": 2,
+    "baths": 1,
+    "sqft": 820,
+    "image": "assets/images/listings/r-002.jpg",
+    "imageAlt": "Modern flat kitchen with a breakfast bar and river view",
+    "featured": true
+  },
+  {
+    "id": "r-003",
+    "listingType": "rent",
+    "title": "3-bed semi with garden near the park",
+    "address": "64 Oak Avenue, Westfield",
+    "neighbourhood": "Westfield",
+    "city": "Springfield",
+    "zip": "62707",
+    "price": 2400,
+    "beds": 3,
+    "baths": 2,
+    "sqft": 1350,
+    "image": "assets/images/listings/r-003.jpg",
+    "imageAlt": "Semi-detached house with a fenced back garden",
+    "featured": true
+  },
+  {
+    "id": "r-004",
+    "listingType": "rent",
+    "title": "Furnished 2-bed harbour apartment",
+    "address": "18 Quay Street, Apt 9, Harbourside",
+    "neighbourhood": "Harbourside",
+    "city": "Springfield",
+    "zip": "62703",
+    "price": 3200,
+    "beds": 2,
+    "baths": 2,
+    "sqft": 1050,
+    "image": "assets/images/listings/r-004.jpg",
+    "imageAlt": "Furnished apartment lounge with floor-to-ceiling windows over the harbour",
+    "featured": true
+  },
+  {
+    "id": "r-005",
+    "listingType": "rent",
+    "title": "Large 4-bed family house to let",
+    "address": "7 Birch Road, Maple Heights",
+    "neighbourhood": "Maple Heights",
+    "city": "Springfield",
+    "zip": "62704",
+    "price": 4800,
+    "beds": 4,
+    "baths": 3,
+    "sqft": 2400,
+    "image": "assets/images/listings/r-005.jpg",
+    "imageAlt": "Detached family house with a double garage and tree-lined drive",
     "featured": true
   }
 ]

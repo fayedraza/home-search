@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { filterListings } from "../js/search.js";
+import { listingMode } from "../js/listings.js";
 
 const homes = [
   { id: "a", address: "1 Pine St, Northside", neighbourhood: "Northside", city: "Lakeview", zip: "10001", price: 200000, beds: 2 },
@@ -79,4 +80,48 @@ test("does not mutate the input and returns a new array", () => {
   const result = filterListings(homes, { ...NONE });
   assert.notEqual(result, homes);
   assert.deepEqual(homes, before);
+});
+
+/* ---------- Buy / rent mode ---------- */
+
+const mixed = [
+  { id: "s1", listingType: "sale", address: "1 Pine St, Northside", neighbourhood: "Northside", city: "Lakeview", price: 300000, beds: 2 },
+  { id: "r1", listingType: "rent", address: "2 Pine St, Northside", neighbourhood: "Northside", city: "Lakeview", price: 1200, beds: 1 },
+  { id: "s2", address: "3 Cedar Ave, Old Town", neighbourhood: "Old Town", city: "Lakeview", price: 450000, beds: 3 },
+  { id: "r2", listingType: "rent", address: "4 Cedar Ave, Old Town", neighbourhood: "Old Town", city: "Lakeview", price: 2400, beds: 3 },
+  { id: "x1", listingType: "auction", address: "5 Elm Ct, Old Town", neighbourhood: "Old Town", city: "Lakeview", price: 600000, beds: 4 },
+];
+
+const runMixed = (filters) => filterListings(mixed, { ...NONE, ...filters }).map((home) => home.id);
+
+test("listingMode treats only listingType 'rent' as rent", () => {
+  assert.equal(listingMode({ listingType: "rent" }), "rent");
+  assert.equal(listingMode({ listingType: "sale" }), "buy");
+  assert.equal(listingMode({}), "buy", "missing listingType means for sale");
+  assert.equal(listingMode({ listingType: "auction" }), "buy", "unknown listingType means for sale");
+  assert.equal(listingMode({ listingType: "RENT" }), "buy", "the value is case-sensitive");
+});
+
+test("buy mode keeps sale listings, including untyped and unknown types", () => {
+  assert.deepEqual(runMixed({ mode: "buy" }), ["s1", "s2", "x1"]);
+});
+
+test("rent mode keeps only rentals", () => {
+  assert.deepEqual(runMixed({ mode: "rent" }), ["r1", "r2"]);
+});
+
+test("no mode in the filters keeps both kinds", () => {
+  assert.deepEqual(runMixed({}), ["s1", "r1", "s2", "r2", "x1"]);
+});
+
+test("mode combines with location, price and bedrooms", () => {
+  assert.deepEqual(runMixed({ mode: "rent", location: "old town" }), ["r2"]);
+  assert.deepEqual(runMixed({ mode: "rent", maxPrice: 2000 }), ["r1"]);
+  assert.deepEqual(runMixed({ mode: "rent", beds: 2 }), ["r2"]);
+  assert.deepEqual(runMixed({ mode: "buy", maxPrice: 2000 }), [], "rent-sized prices never leak into buy mode");
+});
+
+test("rent price bounds are inclusive", () => {
+  assert.deepEqual(runMixed({ mode: "rent", minPrice: 1200, maxPrice: 2400 }), ["r1", "r2"]);
+  assert.deepEqual(runMixed({ mode: "rent", minPrice: 2400, maxPrice: 2400 }), ["r2"]);
 });
