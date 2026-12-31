@@ -42,7 +42,7 @@ function fakeMatchMedia(query) {
 /**
  * Load the front page and wait until main.js has finished its initial render.
  * @param {object} [options]
- * @param {string} [options.query]     e.g. "?location=harbourside&beds=4"
+ * @param {string} [options.query]     e.g. "?mode=rent&location=harbourside&beds=2"
  * @param {Array}  [options.listings]  data served for data/listings.json (defaults to the sample file)
  * @param {object} [options.response]  a full fake fetch response (overrides listings)
  */
@@ -99,6 +99,10 @@ export async function loadPage({ query = "", listings, response } = {}) {
 
   const form = doc.getElementById("search-form");
 
+  function modeRadio(mode) {
+    return form.querySelector(`input[type="radio"][name="mode"][value="${mode}"]`);
+  }
+
   return {
     window,
     document: doc,
@@ -111,19 +115,36 @@ export async function loadPage({ query = "", listings, response } = {}) {
     addresses: () => [...grid.querySelectorAll(".card-title")].map((node) => node.textContent),
     countText: () => doc.getElementById("results-count").textContent,
     emptyState: () => doc.getElementById("listings-empty"),
+    emptyText: () => doc.getElementById("listings-empty-text").textContent,
+    heading: () => doc.getElementById("featured-heading").textContent,
     searchError: () => doc.getElementById("search-error"),
     listingsError: () => doc.getElementById("listings-error"),
+    modeLink: (mode) => doc.querySelector(`a[data-mode-link="${mode}"]`),
     query: () => window.location.search,
 
-    /** Set a form field the way a user would, then fire "change". */
+    /** The checked buy/rent radio, or "" if none is checked. */
+    mode: () => form.querySelector('input[name="mode"]:checked')?.value ?? "",
+
+    /** Set a form field the way a user would, then fire "change". Use setMode for the toggle. */
     setField(name, value) {
       const field = form.elements[name];
       if (!field) throw new Error(`No form field named "${name}"`);
+      if (typeof field.dispatchEvent !== "function") {
+        throw new Error(`"${name}" is a radio group; use setMode() instead`);
+      }
       field.value = String(value);
       if (field.value !== String(value)) {
         throw new Error(`"${value}" is not an option of the "${name}" field`);
       }
       field.dispatchEvent(new window.Event("change", { bubbles: true }));
+    },
+
+    /** Pick Buy or Rent on the toggle the way a user would: check the radio, then fire "change". */
+    setMode(mode) {
+      const radio = modeRadio(mode);
+      if (!radio) throw new Error(`No mode radio with value "${mode}"`);
+      radio.checked = true;
+      radio.dispatchEvent(new window.Event("change", { bubbles: true }));
     },
 
     submit() {

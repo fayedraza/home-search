@@ -1,4 +1,4 @@
-import { DATA_URL, LOCALE, CURRENCY, PLACEHOLDER_IMAGE } from './config.js';
+import { DATA_URL, LOCALE, CURRENCY, PLACEHOLDER_IMAGE, RENT_PERIOD_LABEL } from './config.js';
 
 const priceFormatter = new Intl.NumberFormat(LOCALE, {
   style: 'currency',
@@ -14,6 +14,12 @@ const HEART_SVG =
   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
   '<path d="M12 20.5 4.7 13.4a4.8 4.8 0 0 1 6.8-6.8l.5.5.5-.5a4.8 4.8 0 0 1 6.8 6.8z"/></svg>';
 
+/** Search mode of a listing. Missing or unknown listingType means "for sale" (buy). */
+export function listingMode(listing) {
+  return listing && listing.listingType === 'rent' ? 'rent' : 'buy';
+}
+
+/** Plain currency string. For rentals the per-month suffix is added in the DOM. */
 export function formatPrice(value) {
   return priceFormatter.format(value);
 }
@@ -32,7 +38,7 @@ export function applyImageFallback(img) {
   }
 }
 
-/** Fetch listings and keep the featured ones. */
+/** Fetch listings and keep the featured ones (both sale and rent). */
 export async function loadListings(url = DATA_URL) {
   const response = await fetch(url);
   if (!response.ok) {
@@ -56,6 +62,17 @@ function plural(count, one, many) {
   return `${numberFormatter.format(count)} ${count === 1 ? one : many}`;
 }
 
+function createPriceChip(listing) {
+  const price = el('p', 'chip chip-price', formatPrice(listing.price));
+  if (listingMode(listing) === 'rent') {
+    // Visible "/mo", read aloud as "per month".
+    const short = el('span', 'price-period', RENT_PERIOD_LABEL.short);
+    short.setAttribute('aria-hidden', 'true');
+    price.append(short, el('span', 'visually-hidden', ` ${RENT_PERIOD_LABEL.long}`));
+  }
+  return price;
+}
+
 export function createCard(listing) {
   const card = el('article', 'card');
 
@@ -70,7 +87,7 @@ export function createCard(listing) {
   applyImageFallback(img);
   img.src = listing.image || PLACEHOLDER_IMAGE;
 
-  const price = el('p', 'chip chip-price', formatPrice(listing.price));
+  const price = createPriceChip(listing);
 
   const fav = el('button', 'fav');
   fav.type = 'button';

@@ -17,6 +17,44 @@ newsletter?.addEventListener('submit', (event) => {
   if (note) note.textContent = "Thanks! Newsletter sign-up isn't connected yet.";
 });
 
+// Rent-mode copy. Buy-mode copy is whatever the page already says.
+const RENT_COPY = {
+  heading: 'Featured rentals',
+  empty: 'No rentals match those filters. Try widening your search.',
+};
+
+/** Nav links for the two modes: [data-mode-link="buy|rent"], or the Buy/Rent hrefs inside <nav>. */
+function modeLinks() {
+  const tagged = Array.from(document.querySelectorAll('a[data-mode-link]'));
+  if (tagged.length > 0) {
+    return tagged.map((link) => ({ link, mode: link.dataset.modeLink === 'rent' ? 'rent' : 'buy' }));
+  }
+  return Array.from(document.querySelectorAll('nav a[href="./"], nav a[href="?mode=rent"]')).map((link) => ({
+    link,
+    mode: link.getAttribute('href') === '?mode=rent' ? 'rent' : 'buy',
+  }));
+}
+
+function createModeChangeHandler() {
+  const heading = document.getElementById('featured-heading');
+  const emptyText = document.getElementById('listings-empty-text');
+  const buyCopy = {
+    heading: heading?.textContent ?? '',
+    empty: emptyText?.textContent ?? '',
+  };
+  const links = modeLinks();
+
+  return (mode) => {
+    const copy = mode === 'rent' ? RENT_COPY : buyCopy;
+    if (heading) heading.textContent = copy.heading;
+    if (emptyText) emptyText.textContent = copy.empty;
+    for (const { link, mode: linkMode } of links) {
+      if (linkMode === mode) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  };
+}
+
 async function start() {
   const grid = document.getElementById('listings-grid');
   const errorEl = document.getElementById('listings-error');
@@ -37,6 +75,7 @@ async function start() {
 
   try {
     const listings = await loadListings();
+    // Pass every featured listing; initSearch filters by mode.
     initSearch({
       form,
       listings,
@@ -45,6 +84,7 @@ async function start() {
       emptyEl: document.getElementById('listings-empty'),
       errorEl: document.getElementById('search-error'),
       resetButton: document.getElementById('reset-filters'),
+      onModeChange: createModeChangeHandler(),
     });
   } catch (error) {
     console.error(error);
